@@ -1,0 +1,15 @@
+version: '2'
+
+# Don't run this compose. Run the one from coupon-service, this service is using its database
+services:
+  postgres:
+    image: 'postgres:17.2-alpine'
+    container_name: coupon-database
+    ports:
+      - 5442:5432
+    volumes:
+      - ~/apps/postgres/coupon-service:/var/lib/postgresql/data
+    environment:
+      - POSTGRES_USER=product
+      - POSTGRES_PASSWORD=product
+      - POSTGRES_DB=product-database
